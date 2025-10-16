@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat World - El mundo de los gatos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores en tonos crema/beige */
+        :root {
+            --color-primary: #F5F5DC; /* Beige */
+            --color-secondary: #E6D6B9; /* Beige oscuro */
+            --color-accent: #D2B48C; /* Tan */
+            --color-background: #FFF8E7; /* Crema claro */
+            --color-text: #5C4B37; /* Marrón oscuro */
+            --color-white: #FFFFFF;
+            --color-highlight: #8B4513; /* Marrón rojizo para acentos */
+            --color-success: #4CAF50; /* Verde para mensajes de éxito */
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header y navegación */
+        header {
+            background-color: var(--color-primary);
+            box-shadow: 0 2px 10px rgba(92, 75, 55, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            color: var(--color-highlight);
+            margin-left: 10px;
+        }
+        
+        .logo i {
+            font-size: 32px;
+            color: var(--color-accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--color-highlight);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--color-text);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(92, 75, 55, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(92, 75, 55, 0.15);
+            background-color: var(--color-highlight);
+        }
+        
+        /* Secciones generales */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--color-highlight);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-accent);
+        }
+        
+        /* Sección de Información - Acordeón */
+        .info-accordion {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(92, 75, 55, 0.05);
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid var(--color-secondary);
+        }
+        
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-primary);
+            transition: background-color 0.3s ease;
+        }
+        
+        .accordion-header:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        .accordion-header h3 {
+            margin: 0;
+            color: var(--color-highlight);
+        }
+        
+        .accordion-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background-color: var(--color-background);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .info-card h4 {
+            color: var(--color-highlight);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--color-accent);
+            padding-bottom: 5px;
+        }
+        
+        /* Galería de gatos */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .cat-card {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(92, 75, 55, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .cat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .cat-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .cat-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .cat-info {
+            padding: 15px;
+        }
+        
+        .cat-info h3 {
+            margin-bottom: 10px;
+            color: var(--color-highlight);
+        }
+        
+        /* Sección de cuidados */
+        .care-content {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(92, 75, 55, 0.05);
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .care-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .care-list li {
+            margin-bottom: 10px;
+        }
+        
+        /* Tienda */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(92, 75, 55, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product:hover img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--color-highlight);
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--color-highlight);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--color-highlight);
+        }
+        
+        /* Carrito de compras */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100%;
+            background-color: var(--color-white);
+            box-shadow: -5px 0 15px rgba(92, 75, 55, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+            transition: right 0.3s ease;
+            z-index: 1001;
+            border-left: 1px solid var(--color-secondary);
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-secondary);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text);
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-secondary);
+        }
+        
+        .cart-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: right;
+            color: var(--color-highlight);
+        }
+        
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--color-highlight);
+        }
+        
+        .cart-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(92, 75, 55, 0.15);
+            cursor: pointer;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cart-icon:hover {
+            background-color: var(--color-highlight);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--color-highlight);
+            color: var(--color-white);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Modal de métodos de pago */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .payment-modal.active {
+            display: flex;
+        }
+        
+        .payment-content {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-secondary);
+        }
+        
+        .close-payment {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text);
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            border: 2px solid var(--color-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--color-accent);
+            background-color: var(--color-primary);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--color-highlight);
+            background-color: var(--color-primary);
+        }
+        
+        .payment-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .payment-details {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .payment-details.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--color-secondary);
+            border-radius: 5px;
+        }
+        
+        /* Comprobante de pago */
+        .receipt {
+            display: none;
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1003;
+        }
+        
+        .receipt.active {
+            display: block;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-secondary);
+        }
+        
+        .receipt-details {
+            margin-bottom: 20px;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .receipt-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--color-secondary);
+            text-align: right;
+        }
+        
+        .close-receipt {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .close-receipt:hover {
+            background-color: var(--color-highlight);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            padding: 40px 0 20px;
+            color: var(--color-text);
+            border-radius: 30px 30px 0 0;
+            border-top: 1px solid var(--color-secondary);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--color-highlight);
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--color-text);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: var(--color-highlight);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-secondary);
+        }
+        
+        /* Páginas separadas */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .cart-sidebar {
+                width: 300px;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cat"></i>
+                    <h1>Cat World</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio" class="nav-link active" data-page="inicio">Inicio</a></li>
+                        <li><a href="#informacion" class="nav-link" data-page="informacion">Información</a></li>
+                        <li><a href="#adopcion" class="nav-link" data-page="adopcion">Adopción</a></li>
+                        <li><a href="#cuidados" class="nav-link" data-page="cuidados">Cuidados</a></li>
+                        <li><a href="#tienda" class="nav-link" data-page="tienda">Tienda</a></li>
+                        <li><a href="#contacto" class="nav-link" data-page="contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Página de Inicio -->
+    <div id="inicio" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>Bienvenido al maravilloso mundo de los gatos</h2>
+                <p>Descubre todo sobre estas fascinantes mascotas, encuentra tu compañero felino ideal y consigue los mejores productos para su bienestar.</p>
+                <a href="#adopcion" class="btn nav-link" data-page="adopcion">Ver gatos en adopción</a>
+            </div>
+        </section>
+
+        <!-- Sección de Información (Resumen) -->
+        <section id="informacion-resumen">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Información sobre gatos</h2>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-paw"></i>
+                        <h3>Razas de gatos</h3>
+                        <p>Descubre las diferentes razas de gatos, sus características y personalidades. Desde el siamés hasta el persa, conoce cuál se adapta mejor a tu estilo de vida.</p>
+                        <a href="#informacion" class="btn nav-link" data-page="informacion">Más información</a>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Comportamiento felino</h3>
+                        <p>Entiende el lenguaje corporal de los gatos, sus maullidos y ronroneos. Aprende a interpretar las señales que te envía tu mascota para fortalecer vuestro vínculo.</p>
+                        <a href="#informacion" class="btn nav-link" data-page="informacion">Más información</a>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-home"></i>
+                        <h3>Gatos en casa</h3>
+                        <p>Consejos para adaptar tu hogar a tu nuevo compañero felino. Cómo crear un entorno seguro y estimulante para que tu gato sea feliz y saludable.</p>
+                        <a href="#informacion" class="btn nav-link" data-page="informacion">Más información</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Adopción (Resumen) -->
+        <section id="adopcion-resumen" style="background-color: var(--color-secondary);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Gatos para adopción</h2>
+                </div>      
+                <div class="gallery">
+                    <div class="cat-card">
+                        <img src="https://veterinaria.uchile.cl/dam/jcr:b3520b6e-3c04-426f-bdd5-fc3b2593667f/poly.jpg" alt="Gato para adopción">
+                        <div class="cat-info">
+                            <h3>Luna</h3>
+                            <p>3 años • Hembra • Juguetona</p>
+                            <p>Luna es una gata cariñosa que adora los mimos y jugar con pelotas.</p>
+                            <a href="#adopcion" class="btn nav-link" data-page="adopcion">Conocer más</a>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=843&q=80" alt="Gato para adopción">
+                        <div class="cat-info">
+                            <h3>Simba</h3>
+                            <p>2 años • Macho • Curioso</p>
+                            <p>Simba es un gato tranquilo que le encanta observar desde la ventana.</p>
+                            <a href="#adopcion" class="btn nav-link" data-page="adopcion">Conocer más</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#adopcion" class="btn nav-link" data-page="adopcion">Ver todos los gatos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Tienda (Resumen) -->
+        <section id="tienda-resumen">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Productos destacados</h2>
+                </div>
+                <div class="products">
+                    <div class="product">
+                        <img src="https://i5.walmartimages.com/asr/4a9b0ce4-031f-4bb5-af8b-c73b616791bf.f53bc5e5d8fc672d1c6e442553f7dfa8.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Juguete para gatos">
+                        <div class="product-info">
+                            <h3>Juguete interactivo</h3>
+                            <p>Juguete con plumas y sonajero para estimular a tu gato.</p>
+                            <div class="price">$35.000 COP</div>
+                            <a href="#tienda" class="btn nav-link" data-page="tienda">Ver producto</a>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_882253-MLU77801156011_072024-O.webp" alt="Rascador para gatos">
+                        <div class="product-info">
+                            <h3>Rascador de 3 niveles</h3>
+                            <p>Rascador con plataformas para descansar y jugar.</p>
+                            <div class="price">$120.000 COP</div>
+                            <a href="#tienda" class="btn nav-link" data-page="tienda">Ver producto</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#tienda" class="btn nav-link" data-page="tienda">Ver todos los productos</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Página de Información -->
+    <div id="informacion" class="page">
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Información sobre gatos</h2>
+                    <p>Explora nuestras secciones para aprender más sobre el fascinante mundo felino</p>
+                </div>
+                
+                <div class="info-accordion">
+                    <!-- Razas de gatos -->
+                    <div class="accordion-item active">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-paw" style="margin-right: 10px;"></i> Razas de gatos</h3>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Existen más de 70 razas de gatos reconocidas mundialmente, cada una con características únicas. Conocer las diferentes razas te ayudará a elegir el compañero perfecto para tu hogar.</p>
+                                
+                                <div class="info-grid">
+                                    <div class="info-card">
+                                        <h4>Siamés</h4>
+                                        <p>Gato vocal y sociable de origen tailandés. Tiene un cuerpo esbelto, ojos azules y un patrón de color points (oscuro en extremidades). Muy inteligente y demandante de atención.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Persa</h4>
+                                        <p>Gato tranquilo y majestuoso de pelo largo. Cara aplanada y expresión dulce. Requiere cepillado diario. Ideal para interiores y familias tranquilas.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Maine Coon</h4>
+                                        <p>Una de las razas más grandes, originaria de Estados Unidos. Pelo semilargo y resistente al agua. Sociable y juguetón, a menudo llamado "gigante gentil".</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Bengalí</h4>
+                                        <p>Raza híbrida con aspecto salvaje por su patrón de manchas similar al leopardo. Muy energético, inteligente y necesita mucho espacio para jugar.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Esfinge</h4>
+                                        <p>Gato sin pelo, originario de Canadá. Temperamento cálido y afectuoso. Requiere baños regulares para eliminar acumulación de aceites en la piel.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>British Shorthair</h4>
+                                        <p>Gato robusto de pelo corto y denso. Famosa variedad azul. Temperamento tranquilo y independiente. Se adapta bien a la vida en apartamento.</p>
+                                    </div>
+                                </div>
+                                
+                                <h4>Cómo elegir la raza adecuada</h4>
+                                <p>Al seleccionar una raza, considera:</p>
+                                <ul class="care-list">
+                                    <li><strong>Nivel de actividad:</strong> Algunas razas son más energéticas que otras</li>
+                                    <li><strong>Espacio disponible:</strong> Razas grandes como el Maine Coon necesitan más espacio</li>
+                                    <li><strong>Tiempo para cuidados:</strong> Razas de pelo largo requieren más mantenimiento</li>
+                                    <li><strong>Compatibilidad con niños/mascotas:</strong> Algunas razas son más tolerantes que otras</li>
+                                    <li><strong>Problemas de salud hereditarios:</strong> Investiga predisposiciones genéticas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Comportamiento felino -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-heart" style="margin-right: 10px;"></i> Comportamiento felino</h3>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Los gatos se comunican mediante posturas corporales, vocalizaciones y feromonas. Entender su lenguaje te ayudará a fortalecer el vínculo con tu mascota.</p>
+                                
+                                <div class="info-grid">
+                                    <div class="info-card">
+                                        <h4>Lenguaje corporal</h4>
+                                        <p><strong>Cola erguida:</strong> Saludo amistoso y contento<br>
+                                        <strong>Cola baja o entre patas:</strong> Miedo o sumisión<br>
+                                        <strong>Cola hinchada:</strong> Miedo o agresividad<br>
+                                        <strong>Orejas hacia adelante:</strong> Interés o curiosidad<br>
+                                        <strong>Orejas planas:</strong> Miedo o agresividad</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Vocalizaciones</h4>
+                                        <p><strong>Ronroneo:</strong> Contento (a veces nervioso o dolor)<br>
+                                        <strong>Maullido:</strong> Comunicación con humanos<br>
+                                        <strong>Silbido/bufido:</strong> Miedo o defensa<br>
+                                        <strong>Grito:</strong> Dolor o pelea<br>
+                                        <strong>Gorjeo/trino:</strong> Saludo amistoso</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Comportamientos comunes</h4>
+                                        <p><strong>Amasar:</strong> Comportamiento de confort desde cachorros<br>
+                                        <strong>Frotar:</strong> Marcaje territorial con feromonas<br>
+                                        <strong>Arañar:</strong> Marcaje visual, estiramiento y mantenimiento de uñas<br>
+                                        <strong>Ofrecer regalos:</strong> Presas como muestra de afecto o enseñanza<br>
+                                        <strong>Parpadeo lento:</strong> Muestra de confianza y afecto</p>
+                                    </div>
+                                </div>
+                                
+                                <h4>Señales de estrés en gatos</h4>
+                                <p>Reconoce cuando tu gato está estresado:</p>
+                                <ul class="care-list">
+                                    <li>Esconderse frecuentemente</li>
+                                    <li>Cambios en hábitos de alimentación o acicalamiento</li>
+                                    <li>Marcaje urinario fuera del arenero</li>
+                                    <li>Comportamiento agresivo o temeroso</li>
+                                    <li>Vocalización excesiva</li>
+                                    <li>Lamido excesivo o automutilación</li>
+                                </ul>
+                                
+                                <h4>Consejos para fortalecer el vínculo</h4>
+                                <ul class="care-list">
+                                    <li>Respeta su espacio y no forces interacciones</li>
+                                    <li>Juega regularmente con juguetes interactivos</li>
+                                    <li>Proporciona lugares elevados para observar</li>
+                                    <li>Ofrece premios y caricias cuando el gato se acerque</li>
+                                    <li>Utiliza el parpadeo lento para comunicar afecto</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gatos en casa -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-home" style="margin-right: 10px;"></i> Gatos en casa</h3>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Preparar tu hogar para un gato es esencial para su bienestar. Un entorno adecuado reduce el estrés y previene problemas de comportamiento.</p>
+                                
+                                <div class="info-grid">
+                                    <div class="info-card">
+                                        <h4>Arenero</h4>
+                                        <p>Ubica areneros en lugares tranquilos y accesibles. La regla es: un arenero por gato + uno extra. Mantenlo limpio diariamente y limpia completamente cada 1-2 semanas.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Zonas de descanso</h4>
+                                        <p>Proporciona camas cómodas en lugares tranquilos y cálidos. A los gatos les gusta dormir en lugares elevados y con vista a su entorno.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Alimentación e hidratación</h4>
+                                        <p>Coloca comedero y bebedero lejos del arenero. Considera fuentes de agua ya que los gatos prefieren agua en movimiento. Alimenta con dieta adecuada a su edad y salud.</p>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Enriquecimiento ambiental</h4>
+                                        <p>Proporciona rascadores, juguetes interactivos y lugares para trepar. Rota juguetes regularmente para mantener el interés. Crea estímulos visuales con perchas junto a ventanas.</p>
+                                    </div>
+                                </div>
+                                
+                                <h4>Seguridad en el hogar</h4>
+                                <p>Protege tu hogar para prevenir accidentes:</p>
+                                <ul class="care-list">
+                                    <li><strong>Ventanas y balcones:</strong> Instala redes o protecciones</li>
+                                    <li><strong>Plantas tóxicas:</strong> Elimina lirios, poinsettia, filodendro, etc.</li>
+                                    <li><strong>Cables eléctricos:</strong> Protégelos o escóndelos</li>
+                                    <li><strong>Productos químicos:</strong> Guarda limpiadores y medicamentos</li>
+                                    <li><strong>Objetos pequeños:</strong> Evita que puedan ser ingeridos</li>
+                                    <li><strong>Escondites peligrosos:</strong> Revisa lavadoras y secadoras antes de usar</li>
+                                </ul>
+                                
+                                <h4>Adaptación para gatitos o gatos mayores</h4>
+                                <div class="info-grid">
+                                    <div class="info-card">
+                                        <h4>Gatitos</h4>
+                                        <ul class="care-list">
+                                            <li>Proporciona juguetes seguros sin piezas pequeñas</li>
+                                            <li>Crea áreas de juego seguras</li>
+                                            <li>Establece rutinas desde el principio</li>
+                                            <li>Socializa gradualmente con diferentes personas y sonidos</li>
+                                        </ul>
+                                    </div>
+                                    <div class="info-card">
+                                        <h4>Gatos mayores</h4>
+                                        <ul class="care-list">
+                                            <li>Proporciona camas ortopédicas y cálidas</li>
+                                            <li>Facilita el acceso a recursos (comederos bajos, rampas)</li>
+                                            <li>Considera areneros con entrada baja</li>
+                                            <li>Proporciona alfombras antideslizantes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h4>Introducción a otros animales</h4>
+                                <p>La presentación debe ser gradual:</p>
+                                <ul class="care-list">
+                                    <li>Separa inicialmente a los animales en diferentes habitaciones</li>
+                                    <li>Permite que se huelan bajo la puerta</li>
+                                    <li>Intercambia sus mantas para familiarizarse con el olor</li>
+                                    <li>Realiza presentaciones visuales breves con puerta de rejilla</li>
+                                    <li>Supervisa todas las interacciones iniciales</li>
+                                    <li>Proporciona recursos separados (comederos, areneros, camas)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Página de Adopción -->
+    <div id="adopcion" class="page">
+        <section style="background-color: var(--color-secondary);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Gatos para adopción</h2>
+                    <p>Conoce a nuestros adorable gatos que buscan un hogar lleno de amor</p>
+                </div>
+                <div class="gallery">
+                    <div class="cat-card">
+                        <img src="https://veterinaria.uchile.cl/dam/jcr:b3520b6e-3c04-426f-bdd5-fc3b2593667f/poly.jpg" alt="Gato para adopción">
+                        <div class="cat-info">
+                            <h3>Luna</h3>
+                            <p>3 años • Hembra • Juguetona</p>
+                            <p>Luna es una gata cariñosa que adora los mimos y jugar con pelotas. Fue rescatada de la calle y está esterilizada.</p>
+                            <a href="#contacto" class="btn nav-link" data-page="contacto">¡Adóptame!</a>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=843&q=80" alt="Gato para adopción">
+                        <div class="cat-info">
+                            <h3>Simba</h3>
+                            <p>2 años • Macho • Curioso</p>
+                            <p>Simba es un gato tranquilo que le encanta observar desde la ventana. Se lleva bien con otros gatos y niños.</p>
+                            <a href="#contacto" class="btn nav-link" data-page="contacto">¡Adóptame!</a>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=735&q=80" alt="Gato para adopción">
+                        <div class="cat-info">
+                            <h3>Mía</h3>
+                            <p>1 año • Hembra • Energética</p>
+                            <p>Mía es una gatita joven llena de energía que adora correr y saltar. Ideal para familias activas.</p>
+                            <a href="#contacto" class="btn nav-link" data-page="contacto">¡Adóptame!</a>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://images.unsplash.com/photo-1548681528-6a5c45b66b42?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Gato para adopción">
+                        <div class="cat-info">
+                            <h3>Tom</h3>
+                            <p>4 años • Macho • Dormilón</p>
+                            <p>Tom es un gato adulto tranquilo que busca un hogar donde pueda descansar. Perfecto para personas mayores.</p>
+                            <a href="#contacto" class="btn nav-link" data-page="contacto">¡Adóptame!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Página de Cuidados -->
+    <div id="cuidados" class="page">
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Cuidados y recomendaciones</h2>
+                </div>
+                <div class="care-content">
+                    <img src="https://www.infoescola.com/wp-content/uploads/2008/07/gatos_602702633.jpg" alt="Gato siendo cuidado" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 25px;">
+                    <h3>Alimentación adecuada</h3>
+                    <p>Una nutrición balanceada es esencial para la salud de tu gato. Proporciónale alimento de alta calidad adecuado a su edad, peso y condición de salud. Los gatos son carnívoros estrictos y necesitan una dieta rica en proteínas animales.</p>
+                    
+                    <h3>Visitas al veterinario</h3>
+                    <p>Las revisiones periódicas son cruciales para prevenir enfermedades. No olvides las vacunas y tratamientos antiparasitarios. Los gatos deben ser revisados al menos una vez al año, incluso si parecen saludables.</p>
+                    
+                    <h3>Enriquecimiento ambiental</h3>
+                    <p>Los gatos necesitan estímulos mentales y físicos. Proporciónales:</p>
+                    <ul class="care-list">
+                        <li>Juguetes interactivos que simulen la caza</li>
+                        <li>Rascadores para mantener sus uñas saludables</li>
+                        <li>Zonas elevadas para trepar y observar</li>
+                        <li>Escondites seguros donde retirarse cuando necesiten tranquilidad</li>
+                    </ul>
+                    
+                    <h3>Higiene y aseo</h3>
+                    <p>Mantén siempre limpio el arenero, cepilla regularmente el pelaje de tu gato y revisa sus oídos y dientes frecuentemente. La mayoría de los gatos se acicalan solos, pero pueden necesitar ayuda con el cepillado, especialmente las razas de pelo largo.</p>
+                    
+                    <h3>Esterilización</h3>
+                    <p>La esterilización no solo previene camadas no deseadas, sino que también ofrece beneficios para la salud de tu gato y puede reducir comportamientos problemáticos como el marcaje territorial.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Página de Tienda -->
+    <div id="tienda" class="page">
+        <section style="background-color: var(--color-primary);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Tienda para gatos</h2>
+                    <p>Encuentra los mejores productos para consentir a tu felino</p>
+                </div>
+                <div class="products">
+                    <div class="product">
+                        <img src="https://i5.walmartimages.com/asr/4a9b0ce4-031f-4bb5-af8b-c73b616791bf.f53bc5e5d8fc672d1c6e442553f7dfa8.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Juguete para gatos">
+                        <div class="product-info">
+                            <h3>Juguete interactivo</h3>
+                            <p>Juguete con plumas y sonajero para estimular a tu gato.</p>
+                            <div class="price">$35.000 COP</div>
+                            <button class="add-to-cart">Añadir al carrito</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_882253-MLU77801156011_072024-O.webp" alt="Rascador para gatos">
+                        <div class="product-info">
+                            <h3>Rascador de 3 niveles</h3>
+                            <p>Rascador con plataformas para descansar y jugar.</p>
+                            <div class="price">$120.000 COP</div>
+                            <button class="add-to-cart">Añadir al carrito</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://media.falabella.com/falabellaCO/129428778_05/w=800,h=800,fit=pad" alt="Cama para gatos">
+                        <div class="product-info">
+                            <h3>Cama mullida</h3>
+                            <p>Cama suave y cómoda con bordes altos para sentirse seguro.</p>
+                            <div class="price">$75.000 COP</div>
+                            <button class="add-to-cart">Añadir al carrito</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://www.meupetmimado.com.br/cdn/shop/files/1_4ee260d9-9927-4576-b187-02e253907faa_800x.png?v=1732598688" alt="Comedero automático">
+                        <div class="product-info">
+                            <h3>Comedero automático</h3>
+                            <p>Dispensador de comida programable para raciones controladas.</p>
+                            <div class="price">$180.000 COP</div>
+                            <button class="add-to-cart">Añadir al carrito</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://www.daiscom.com.co/19590-medium_default/maleta-transportadora-de-gatos-perros-mascotas-bolso-viajero.jpg" alt="Transportador para gatos">
+                        <div class="product-info">
+                            <h3>Transportador espacioso</h3>
+                            <p>Transportador seguro y ventilado para viajes con tu mascota.</p>
+                            <div class="price">$95.000 COP</div>
+                            <button class="add-to-cart">Añadir al carrito</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://m.media-amazon.com/images/I/71OvC+nTFQL.jpg" alt="Juguete para gatos">
+                        <div class="product-info">
+                            <h3>Varita con plumas</h3>
+                            <p>Juguete interactivo para fortalecer el vínculo con tu gato.</p>
+                            <div class="price">$25.000 COP</div>
+                            <button class="add-to-cart">Añadir al carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Página de Contacto -->
+    <div id="contacto" class="page">
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contacto</h2>
+                    <p>Estamos aquí para ayudarte con todo lo relacionado con tu felino</p>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Dirección</h3>
+                        <p>Calle 13, Carrera 7, Barrio Uribe</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Teléfono</h3>
+                        <p>26699166</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>catworldlove80@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="care-content" style="margin-top: 40px;">
+                    <h3>Envíanos un mensaje</h3>
+                    <form id="contact-form" style="margin-top: 20px;">
+                        <div style="margin-bottom: 15px;">
+                            <label for="name" style="display: block; margin-bottom: 5px; font-weight: bold;">Nombre:</label>
+                            <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; border: 1px solid var(--color-secondary); border-radius: 5px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+                            <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; border: 1px solid var(--color-secondary); border-radius: 5px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label for="message" style="display: block; margin-bottom: 5px; font-weight: bold;">Mensaje:</label>
+                            <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 10px; border: 1px solid var(--color-secondary); border-radius: 5px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="border: none; cursor: pointer;">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Carrito de compras -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu carrito</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Los productos añadidos aparecerán aquí -->
+        </div>
+        <div class="cart-total">
+            Total: $0 COP
+        </div>
+        <button class="checkout-btn">Proceder al pago</button>
+    </div>
+
+    <div class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count">0</span>
+    </div>
+
+    <!-- Modal de métodos de pago -->
+    <div class="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3>Selecciona método de pago</h3>
+                <button class="close-payment">&times;</button>
+            </div>
+            <div class="payment-options">
+                <div class="payment-option" data-method="nequi">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Nequi</span>
+                </div>
+                <div class="payment-option" data-method="bancolombia">
+                    <i class="fas fa-university"></i>
+                    <span>Bancolombia</span>
+                </div>
+                <div class="payment-option" data-method="daviplata">
+                    <i class="fas fa-wallet"></i>
+                    <span>Daviplata</span>
+                </div>
+                <div class="payment-option" data-method="tarjeta">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Tarjeta Crédito</span>
+                </div>
+            </div>
+            <div class="payment-details" id="nequi-details">
+                <div class="form-group">
+                    <label for="nequi-phone">Número de teléfono Nequi:</label>
+                    <input type="tel" id="nequi-phone" placeholder="310 123 4567">
+                </div>
+            </div>
+            <div class="payment-details" id="bancolombia-details">
+                <div class="form-group">
+                    <label for="bank-account">Número de cuenta Bancolombia:</label>
+                    <input type="text" id="bank-account" placeholder="123 456 789 00">
+                </div>
+            </div>
+            <div class="payment-details" id="daviplata-details">
+                <div class="form-group">
+                    <label for="daviplata-phone">Número de teléfono Daviplata:</label>
+                    <input type="tel" id="daviplata-phone" placeholder="310 123 4567">
+                </div>
+            </div>
+            <div class="payment-details" id="tarjeta-details">
+                <div class="form-group">
+                    <label for="card-number">Número de tarjeta:</label>
+                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-group">
+                    <label for="card-expiry">Fecha de expiración:</label>
+                    <input type="text" id="card-expiry" placeholder="MM/AA">
+                </div>
+                <div class="form-group">
+                    <label for="card-cvv">CVV:</label>
+                    <input type="text" id="card-cvv" placeholder="123">
+                </div>
+            </div>
+            <button id="confirm-payment" class="checkout-btn">Confirmar pago</button>
+        </div>
+    </div>
+
+    <!-- Comprobante de pago -->
+    <div class="receipt">
+        <div class="receipt-header">
+            <h2>Comprobante de Pago</h2>
+            <p>Cat World - <span id="receipt-date"></span></p>
+        </div>
+        <div class="receipt-details">
+            <div class="receipt-item">
+                <span>Número de transacción:</span>
+                <span id="receipt-number"></span>
+            </div>
+            <div class="receipt-item">
+                <span>Método de pago:</span>
+                <span id="receipt-method"></span>
+            </div>
+            <div class="receipt-item">
+                <span>Fecha y hora:</span>
+                <span id="receipt-datetime"></span>
+            </div>
+            <h3 style="margin-top: 20px;">Productos:</h3>
+            <div id="receipt-items"></div>
+            <div class="receipt-total">
+                Total: <span id="receipt-total"></span>
+            </div>
+        </div>
+        <button class="close-receipt">Cerrar</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Email: catworldlove80@gmail.com</p>
+                    <p>Teléfono: 26699166</p>
+                    <p>Dirección: Calle 13, Carrera 7, Barrio Uribe</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <p><a href="#informacion" class="nav-link" data-page="informacion">Información sobre gatos</a></p>
+                    <p><a href="#adopcion" class="nav-link" data-page="adopcion">Adopción</a></p>
+                    <p><a href="#cuidados" class="nav-link" data-page="cuidados">Cuidados</a></p>
+                    <p><a href="#tienda" class="nav-link" data-page="tienda">Tienda</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/explore/tags/gatitos/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/search/top?q=corazón%20gatuno" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.pinterest.com/search/pins/?q=cat%20world&rs=typed" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://www.tiktok.com/tag/gatos" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Cat World. Todos los derechos reservados a Angielina Arana Rodríguez.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad del carrito de compras
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.querySelector('.cart-icon');
+            const closeCart = document.querySelector('.close-cart');
+            const cartSidebar = document.querySelector('.cart-sidebar');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartItems = document.querySelector('.cart-items');
+            const cartTotal = document.querySelector('.cart-total');
+            const cartCount = document.querySelector('.cart-count');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const paymentModal = document.querySelector('.payment-modal');
+            const closePayment = document.querySelector('.close-payment');
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const confirmPayment = document.querySelector('#confirm-payment');
+            const receipt = document.querySelector('.receipt');
+            const closeReceipt = document.querySelector('.close-receipt');
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            
+            let cart = [];
+            let total = 0;
+            let selectedPaymentMethod = '';
+            
+            // Funcionalidad del acordeón
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', function() {
+                    // Cerrar otros items
+                    accordionItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Alternar item actual
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Abrir el primer item por defecto
+            if (accordionItems.length > 0) {
+                accordionItems[0].classList.add('active');
+            }
+            
+            // Navegación entre páginas
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Actualizar clases activas
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar página objetivo
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                        if (page.id === targetPage) {
+                            page.classList.add('active');
+                            // Scroll to top
+                            window.scrollTo(0, 0);
+                        }
+                    });
+                });
+            });
+            
+            // Abrir carrito
+            cartIcon.addEventListener('click', function() {
+                cartSidebar.classList.add('active');
+            });
+            
+            // Cerrar carrito
+            closeCart.addEventListener('click', function() {
+                cartSidebar.classList.remove('active');
+            });
+            
+            // Añadir productos al carrito
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.parentElement;
+                    const title = product.querySelector('h3').textContent;
+                    const priceText = product.querySelector('.price').textContent;
+                    const price = parseFloat(priceText.replace('$', '').replace('.', '').replace(' COP', ''));
+                    
+                    // Añadir producto al carrito
+                    cart.push({title, price});
+                    
+                    // Actualizar carrito
+                    updateCart();
+                    
+                    // Mostrar carrito
+                    cartSidebar.classList.add('active');
+                    
+                    // Mostrar notificación
+                    showNotification(`${title} añadido al carrito`);
+                });
+            });
+            
+            // Actualizar carrito
+            function updateCart() {
+                // Limpiar carrito
+                cartItems.innerHTML = '';
+                total = 0;
+                
+                // Recorrer productos en el carrito
+                cart.forEach((item, index) => {
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <div>${item.title}</div>
+                        <div>$${item.price.toLocaleString('es-CO')} COP</div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                    
+                    total += item.price;
+                });
+                
+                // Actualizar total y contador
+                cartTotal.textContent = `Total: $${total.toLocaleString('es-CO')} COP`;
+                cartCount.textContent = cart.length;
+            }
+            
+            // Abrir modal de pago
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Tu carrito está vacío');
+                    return;
+                }
+                
+                paymentModal.classList.add('active');
+            });
+            
+            // Cerrar modal de pago
+            closePayment.addEventListener('click', function() {
+                paymentModal.classList.remove('active');
+                resetPaymentOptions();
+            });
+            
+            // Seleccionar método de pago
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Quitar selección anterior
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Ocultar todos los detalles
+                    document.querySelectorAll('.payment-details').forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    
+                    // Seleccionar actual
+                    this.classList.add('selected');
+                    selectedPaymentMethod = this.getAttribute('data-method');
+                    
+                    // Mostrar detalles correspondientes
+                    const detailsElement = document.getElementById(`${selectedPaymentMethod}-details`);
+                    if (detailsElement) {
+                        detailsElement.classList.add('active');
+                    }
+                });
+            });
+            
+            // Resetear opciones de pago
+            function resetPaymentOptions() {
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                document.querySelectorAll('.payment-details').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                selectedPaymentMethod = '';
+            }
+            
+            // Confirmar pago
+            confirmPayment.addEventListener('click', function() {
+                if (!selectedPaymentMethod) {
+                    alert('Por favor selecciona un método de pago');
+                    return;
+                }
+                
+                // Validar detalles según método de pago
+                let isValid = true;
+                let paymentDetails = '';
+                
+                switch(selectedPaymentMethod) {
+                    case 'nequi':
+                        const nequiPhone = document.getElementById('nequi-phone').value;
+                        if (!nequiPhone) {
+                            isValid = false;
+                            alert('Por favor ingresa tu número de Nequi');
+                        } else {
+                            paymentDetails = `Nequi: ${nequiPhone}`;
+                        }
+                        break;
+                    case 'bancolombia':
+                        const bankAccount = document.getElementById('bank-account').value;
+                        if (!bankAccount) {
+                            isValid = false;
+                            alert('Por favor ingresa tu número de cuenta Bancolombia');
+                        } else {
+                            paymentDetails = `Cuenta Bancolombia: ${bankAccount}`;
+                        }
+                        break;
+                    case 'daviplata':
+                        const daviplataPhone = document.getElementById('daviplata-phone').value;
+                        if (!daviplataPhone) {
+                            isValid = false;
+                            alert('Por favor ingresa tu número de Daviplata');
+                        } else {
+                            paymentDetails = `Daviplata: ${daviplataPhone}`;
+                        }
+                        break;
+                    case 'tarjeta':
+                        const cardNumber = document.getElementById('card-number').value;
+                        const cardExpiry = document.getElementById('card-expiry').value;
+                        const cardCvv = document.getElementById('card-cvv').value;
+                        if (!cardNumber || !cardExpiry || !cardCvv) {
+                            isValid = false;
+                            alert('Por favor completa todos los datos de la tarjeta');
+                        } else {
+                            paymentDetails = `Tarjeta terminada en: ${cardNumber.slice(-4)}`;
+                        }
+                        break;
+                }
+                
+                if (!isValid) return;
+                
+                // Generar comprobante
+                generateReceipt(paymentDetails);
+                
+                // Cerrar modales
+                paymentModal.classList.remove('active');
+                cartSidebar.classList.remove('active');
+                
+                // Mostrar comprobante
+                receipt.classList.add('active');
+                
+                // Vaciar carrito
+                cart = [];
+                updateCart();
+                resetPaymentOptions();
+            });
+            
+            // Cerrar comprobante
+            closeReceipt.addEventListener('click', function() {
+                receipt.classList.remove('active');
+            });
+            
+            // Generar comprobante de pago
+            function generateReceipt(paymentDetails) {
+                const now = new Date();
+                const receiptDate = document.getElementById('receipt-date');
+                const receiptNumber = document.getElementById('receipt-number');
+                const receiptMethod = document.getElementById('receipt-method');
+                const receiptDatetime = document.getElementById('receipt-datetime');
+                const receiptItems = document.getElementById('receipt-items');
+                const receiptTotal = document.getElementById('receipt-total');
+                
+                // Formatear fecha
+                const formattedDate = now.toLocaleDateString('es-CO', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                const formattedTime = now.toLocaleTimeString('es-CO', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                // Generar número de transacción aleatorio
+                const transactionNumber = 'CW-' + Math.floor(100000 + Math.random() * 900000);
+                
+                // Actualizar datos del comprobante
+                receiptDate.textContent = formattedDate;
+                receiptNumber.textContent = transactionNumber;
+                receiptMethod.textContent = paymentDetails;
+                receiptDatetime.textContent = `${formattedDate} ${formattedTime}`;
+                
+                // Agregar items
+                receiptItems.innerHTML = '';
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('receipt-item');
+                    itemElement.innerHTML = `
+                        <span>${item.title}</span>
+                        <span>$${item.price.toLocaleString('es-CO')} COP</span>
+                    `;
+                    receiptItems.appendChild(itemElement);
+                });
+                
+                // Actualizar total
+                receiptTotal.textContent = `$${total.toLocaleString('es-CO')} COP`;
+            }
+            
+            // Formulario de contacto
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+                    contactForm.reset();
+                });
+            }
+            
+            // Mostrar notificación
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.left = '50%';
+                notification.style.transform = 'translateX(-50%)';
+                notification.style.backgroundColor = 'var(--color-highlight)';
+                notification.style.color = 'white';
+                notification.style.padding = '10px 20px';
+                notification.style.borderRadius = '30px';
+                notification.style.zIndex = '1002';
+                notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
